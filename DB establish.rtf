@@ -1,0 +1,114 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 -- ============================================================\
+--  SHOEMART DATABASE SETUP\
+--  Import this file via phpMyAdmin or run:\
+--  mysql -u root -p < shoemart_database.sql\
+-- ============================================================\
+\
+CREATE DATABASE IF NOT EXISTS shoemart;\
+USE shoemart;\
+\
+-- ------------------------------------------------------------\
+-- 1. USERS  (regular customers)\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS users (\
+    id            INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    fname         VARCHAR(50)  NOT NULL,\
+    lname         VARCHAR(50)  NOT NULL,\
+    birthday      DATE         NOT NULL,\
+    email         VARCHAR(100) NOT NULL UNIQUE,\
+    password      VARCHAR(255) NOT NULL,          -- bcrypt hash\
+    profile_photo VARCHAR(255) DEFAULT 'default.png'\
+);\
+\
+-- ------------------------------------------------------------\
+-- 2. ADMINS\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS admins (\
+    admin_id  INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    name      VARCHAR(100) NOT NULL,\
+    email     VARCHAR(100) NOT NULL UNIQUE,\
+    password  VARCHAR(255) NOT NULL               -- plain-text in your code\
+);\
+\
+-- Default admin account  (change the password after first login!)\
+INSERT INTO admins (name, email, password)\
+VALUES ('Admin', 'admin@shoemart.com', 'admin123');\
+\
+-- ------------------------------------------------------------\
+-- 3. PRODUCTS  (page 1 of the shop)\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS products_1 (\
+    product_id    INT            NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    product_brand VARCHAR(100)   NOT NULL,\
+    product_name  VARCHAR(150)   NOT NULL,\
+    product_price DECIMAL(10, 2) NOT NULL,\
+    product_image VARCHAR(255)   NOT NULL          -- filename stored in images/\
+);\
+\
+-- ------------------------------------------------------------\
+-- 4. PRODUCTS  (page 2 of the shop)\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS products_2 (\
+    product_id    INT            NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    product_brand VARCHAR(100)   NOT NULL,\
+    product_name  VARCHAR(150)   NOT NULL,\
+    product_price DECIMAL(10, 2) NOT NULL,\
+    product_image VARCHAR(255)   NOT NULL\
+);\
+\
+-- ------------------------------------------------------------\
+-- 5. PRODUCT COLOURS  (alternate colour-way images per product)\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS product_colors (\
+    id            INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    product_id    INT          NOT NULL,           -- references products_1 or products_2\
+    product_image VARCHAR(255) NOT NULL\
+);\
+\
+-- ------------------------------------------------------------\
+-- 6. ORDERS\
+-- ------------------------------------------------------------\
+CREATE TABLE IF NOT EXISTS orders (\
+    order_id      INT            NOT NULL AUTO_INCREMENT PRIMARY KEY,\
+    user_id       INT            NOT NULL,\
+    product_id    INT            NOT NULL,\
+    product_name  VARCHAR(150)   NOT NULL,\
+    quantity      INT            NOT NULL DEFAULT 1,\
+    total_price   DECIMAL(10, 2) NOT NULL,\
+    main_image    VARCHAR(255)   NOT NULL,\
+    order_date    DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,\
+    order_status  TINYINT        NOT NULL DEFAULT 1,\
+    -- 1 = Order Placed\
+    -- 2 = Shipped\
+    -- 3 = Out for Delivery\
+    -- 4 = Delivered\
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE\
+);\
+\
+-- ============================================================\
+--  SAMPLE DATA  \'96 remove or edit these rows once you start\
+--  uploading real products through the admin panel.\
+-- ============================================================\
+\
+INSERT INTO products_1 (product_brand, product_name, product_price, product_image) VALUES\
+('Nike',    'Air Max 270',        120.00, 'nike_airmax270.jpg'),\
+('Adidas',  'Ultraboost 22',      150.00, 'adidas_ultraboost22.jpg'),\
+('Puma',    'RS-X Tracks',         90.00, 'puma_rsx.jpg'),\
+('Reebok',  'Classic Leather',     80.00, 'reebok_classic.jpg');\
+\
+INSERT INTO products_2 (product_brand, product_name, product_price, product_image) VALUES\
+('New Balance', '574 Core',        85.00, 'nb_574.jpg'),\
+('Vans',        'Old Skool',       70.00, 'vans_oldskool.jpg'),\
+('Converse',    'Chuck Taylor All Star', 65.00, 'converse_chuck.jpg'),\
+('Jordan',      'Air Jordan 1 Retro', 180.00, 'jordan_aj1.jpg');\
+\
+-- ============================================================\
+--  DONE \'96 your shoemart database is ready.\
+-- ============================================================}

@@ -1,0 +1,182 @@
+
+/* Section Styling */
+section {
+    background-color: rgb(226, 225, 225);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    width: 95%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Add space between the two tables */
+h2 {
+    margin-top: 40px;
+    text-align: center;
+    color: black;
+}
+
+/* General Table Styling */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    color: black; /* Ensures table text remains visible */
+}
+
+
+table, th, td {
+    border: 1px solid black;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+
+input, button {
+    padding: 5px;
+    width: 100%;
+}
+
+img {
+    display: block;
+    margin: auto;
+}
+
+
+.update-btn {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0); 
+    border: solid 2px #de5823;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.delete-btn {
+    background-color: #ffffff;
+    border: solid 2px #cf152b;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Hover Effects */
+.update-btn:hover {
+    color:#ffffff;
+    background-color: #de5823;
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+    color: white;
+    background-color: #e51b2f;
+    transition: 0.3s ease;
+}
+
+/* Alternate Row Colors */
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+body {
+    background: linear-gradient(to right, #1b1b1b, #2a2a2a);
+}
+
+/* Form Container */
+.form-container {
+    width: 80%;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Elements */
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-container .form-input,
+.form-container .form-select,
+.form-container .form-file,
+.form-container .form-button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Input Focus */
+.form-container .form-input:focus,
+.form-container .form-select:focus,
+.form-container .form-file:focus {
+    border-color: #de5823;
+    outline: none;
+}
+
+/* Submit Button */
+.form-container .form-button {
+    margin-bottom: 5px;
+    background-color: #de5823;
+    color:#fff;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 20px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    width: auto; 
+    min-width: 120px; 
+
+}
+
+/* Submit Button Hover */
+.form-container .form-button:hover {
+    transition: 0.4s ease;
+    font-size: 20px;
+    background-color: #c74901;
+}
+
+/* Error/Success Message */
+.form-container .message {
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+
+
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    th, td {
+        padding: 8px;
+    }
+    input, button {
+        width: auto;
+    }
+}

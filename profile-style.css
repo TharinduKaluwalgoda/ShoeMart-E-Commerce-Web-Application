@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'spartan', sans-serif;
+}
+
+h1{
+	font-size: 50px;
+	line-height: 64px;
+	color:#222;
+}
+
+h2{
+	font-size: 46px;
+	line-height: 54px;
+	color: #222;
+}
+
+h4{
+	font-size: 20px;
+	color: #222;
+}
+
+h6{
+	font-size: 12px;
+	font-weight: 700;
+}
+
+p{
+	font-size: 16px;
+	color: #465b52;
+	margin: 15px 0 20px 0;
+}
+
+.section-p1{
+	padding: 40px 80px;
+}
+
+.section-m1{
+	margin: 40px 0;
+}
+
+button.normal{
+	font-size: 14px;
+	font-weight: 600;
+	padding: 15px 30px;
+	color: #000;
+	background-color: #fff;
+	border-radius: 4px;
+	cursor: pointer;
+	border: none;
+	outline: none;
+	transition: 0.2s;
+	
+}
+
+
+.profile-container {
+    background: #e2dcdc;
+    padding: 40px 20px; /* Increased padding for more internal spacing */
+    margin: 50px auto; /* Increased margin for more external spacing */
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 350px;
+}
+.profile-container h2 {
+    font-size: 32px; /* Adjust size */
+    font-weight: bold; /* Make it less bold */
+    margin-bottom: 10px; /* Add some spacing */
+}
+.profile-pic img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.edit-profile-btn, .logout-btn {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: #de5823 ;   
+    text-decoration: none;
+    border-radius: 5px;
+	color: white;
+}
+
+.edit-profile-btn:hover, .logout-btn:hover {
+    background-color: #bd4f23;
+}
+body {
+    background: linear-gradient(to right, #1b1b1b, #2a2a2a);
+}

@@ -1,0 +1,97 @@
+
+table {
+    width: 90%;  
+    margin: 20px auto; 
+    border-collapse: collapse;
+    background-color: white; 
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+
+section {
+    background-color: rgb(226, 225, 225);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    width: 95%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+table, th, td {
+    border: 1px solid black;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+
+input, button {
+    padding: 5px;
+    width: 100%;
+}
+
+img {
+    display: block;
+    margin: auto;
+}
+
+
+.update-btn {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0); 
+    border: solid 2px #de5823;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.delete-btn {
+    background-color: #ffffff;
+    border: solid 2px #cf152b;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+
+.update-btn:hover {color:#ffffff;
+    background-color: #de5823;
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+    color: white;
+    background-color: #e51b2f;
+    transition: 0.3s ease;
+}
+
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+body {
+    background: linear-gradient(to right, #1b1b1b, #2a2a2a);
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    th, td {
+        padding: 8px;
+    }
+    input, button {
+        width: auto;
+    }
+}

@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'spartan', sans-serif;
+}
+
+h1{
+	font-size: 50px;
+	line-height: 64px;
+	color:#222;
+}
+
+h2{
+	font-size: 46px;
+	line-height: 54px;
+	color: #222;
+}
+
+h4{
+	font-size: 20px;
+	color: #222;
+}
+
+h6{
+	font-size: 12px;
+	font-weight: 700;
+}
+
+p{
+	font-size: 16px;
+	color: #465b52;
+	margin: 15px 0 20px 0;
+}
+
+.section-p1{
+	padding: 40px 80px;
+}
+
+.section-m1{
+	margin: 40px 0;
+}
+
+button.normal{
+	font-size: 14px;
+	font-weight: 600;
+	padding: 15px 30px;
+	color: #000;
+	background-color: #fff;
+	border-radius: 4px;
+	cursor: pointer;
+	border: none;
+	outline: none;
+	transition: 0.2s;
+	
+}
+
+
+
+
+
+/* Adjust profile container */
+
+.profile-container {
+    width: 40%;  /* Reduce width to match account page */
+    margin: 60px auto; /* Center it */
+    background-color: #e2dcdc;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-align: center;  /* Center text */
+}
+
+/* Profile picture */
+.profile-pic-container {
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Input fields */
+.user-info-container {
+    display: flex;
+    flex-direction: column; /* Stack inputs */
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.input-group input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+/* Buttons */
+.submit-btn {
+    background-color: #de5823;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #c44919;
+}
+
+body {
+    background: linear-gradient(to right, #9c3f28, #ea560c);
+}
+
+
+/* Change text color for selected date */
+input[type="date"] {
+    color: #000000; /* Change to your desired color */
+    
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+input[type="date"]::-webkit-datetime-edit {
+    color: #000000; /* Change text color */
+}
+
+/* Firefox */
+input[type="date"]::-moz-placeholder {
+    color: #000000;
+}
+
+/* Microsoft Edge */
+input[type="date"]::-ms-input-placeholder {
+    color: #000000;
+}
+
+
